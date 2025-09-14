@@ -1,0 +1,257 @@
+Prompt: Jyotish Varta Kendra – Celestial Astro (Text-to-Website Generator)
+Build a fast, mobile-first, CSS/JS only website (no framework) for an astrologer brand.
+
+Site name: Jyotish Varta Kendra - Celestial Astro
+
+Primary astrologer/pandit: Vinay Shukla
+
+Domain text: celestialastro.in
+
+Team available for Karmkand, Anushthan, and Jyotish; show expertise for each member.
+
+Create 5–7 core pages plus auto-generated detail pages for each service/puja.
+
+Every service/puja page must include a booking form that sends details to WhatsApp and email.
+
+Core Pages
+Home
+
+About (Vinay Shukla)
+
+Jyotish Services (hub + auto detail pages)
+
+Karmkand & Anushthan (hub + auto detail pages)
+
+Team
+
+Contact & Booking
+
+FAQs/Testimonials
+
+Global Config (single source of truth, editable)
+json
+{
+  "site": {
+    "name": "Jyotish Varta Kendra - Celestial Astro",
+    "tagline": "Vedic Jyotish • Karmkand • Anushthaan",
+    "domain": "celestialastro.in",
+    "logo": "/assets/logo.png",
+    "primaryColor": "#7b3fe4",
+    "accentColor": "#f5b301"
+  },
+  "contacts": {
+    "email": "contact@celestialastro.in",
+    "phone": "+91-98XXXXXXXX",
+    "whatsapp": "+91-98XXXXXXXX",
+    "address": "106, Shubh Complex, Main Market, Ghazipur, UP",
+    "workingHours": "Daily 8 AM – 9 PM IST"
+  },
+  "heroSlider": [
+    { "image": "/assets/slider/1.jpg", "titleKey": "hero_slide_1_t", "descKey": "hero_slide_1_d" },
+    { "image": "/assets/slider/2.jpg", "titleKey": "hero_slide_2_t", "descKey": "hero_slide_2_d" }
+  ],
+  "team": [
+    {
+      "name": "Vinay Shukla",
+      "role": "Chief Astrologer & Purohit",
+      "photo": "/assets/team/vinay.jpg",
+      "experienceYears": 15,
+      "expertise": ["Vedic Astrology", "Karmkand", "Graha Shanti", "Match Making"]
+    },
+    {
+      "name": "Rahul Tiwari",
+      "role": "Karmkand Specialist",
+      "photo": "/assets/team/rahul.jpg",
+      "experienceYears": 10,
+      "expertise": ["Navgrah Puja", "Satyanarayan Katha", "Grih Pravesh"]
+    },
+    {
+      "name": "Priya Sharma",
+      "role": "Astro Counselor",
+      "photo": "/assets/team/priya.jpg",
+      "experienceYears": 7,
+      "expertise": ["Career & Education", "Health Remedies", "Love & Marriage"]
+    }
+  ]
+}
+Services Data (auto-generate detail pages)
+json
+{
+  "jyotish_services": [
+    { "slug": "kundali-making", "titleKey": "svc_kundali_t", "descKey": "svc_kundali_d", "ctaKey": "book_now", "icon": "icon-kundali.svg" },
+    { "slug": "match-making", "titleKey": "svc_match_t", "descKey": "svc_match_d", "ctaKey": "book_now", "icon": "icon-match.svg" },
+    { "slug": "grah-dosh", "titleKey": "svc_grah_t", "descKey": "svc_grah_d", "ctaKey": "book_now", "icon": "icon-grah.svg" },
+    { "slug": "vyapar-business", "titleKey": "svc_vyapar_t", "descKey": "svc_vyapar_d", "ctaKey": "book_now", "icon": "icon-biz.svg" },
+    { "slug": "health", "titleKey": "svc_health_t", "descKey": "svc_health_d", "ctaKey": "book_now", "icon": "icon-health.svg" },
+    { "slug": "education", "titleKey": "svc_edu_t", "descKey": "svc_edu_d", "ctaKey": "book_now", "icon": "icon-edu.svg" },
+    { "slug": "career", "titleKey": "svc_career_t", "descKey": "svc_career_d", "ctaKey": "book_now", "icon": "icon-career.svg" },
+    { "slug": "love-life", "titleKey": "svc_love_t", "descKey": "svc_love_d", "ctaKey": "book_now", "icon": "icon-love.svg" },
+    { "slug": "married-life", "titleKey": "svc_married_t", "descKey": "svc_married_d", "ctaKey": "book_now", "icon": "icon-family.svg" }
+  ],
+  "karmkand_services": [
+    { "slug": "navgrah-puja", "titleKey": "svc_navgrah_t", "descKey": "svc_navgrah_d", "ctaKey": "book_now" },
+    { "slug": "kaal-sarp-puja", "titleKey": "svc_kaalsarp_t", "descKey": "svc_kaalsarp_d", "ctaKey": "book_now" },
+    { "slug": "satyanarayan-katha", "titleKey": "svc_satya_t", "descKey": "svc_satya_d", "ctaKey": "book_now" },
+    { "slug": "grih-pravesh", "titleKey": "svc_grih_t", "descKey": "svc_grih_d", "ctaKey": "book_now" },
+    { "slug": "yajnopavit-mundan", "titleKey": "svc_yajno_t", "descKey": "svc_yajno_d", "ctaKey": "book_now" },
+    { "slug": "das-mahavidya", "titleKey": "svc_dasmaha_t", "descKey": "svc_dasmaha_d", "ctaKey": "book_now" }
+  ]
+}
+Booking Form (on every service/puja page)
+Fields: Full Name, Mobile, WhatsApp, Email, Service (prefilled), Preferred Date, Preferred Time, City/Address, Mode (Online/Onsite), Notes.
+
+On submit:
+
+Validate required fields and consent.
+
+Compose a short message with key-value pairs.
+
+Send to WhatsApp using click-to-chat scheme with phone from config.contacts.whatsapp.
+
+Also trigger an email to config.contacts.email with the same details.
+
+Show success/failure toast in selected language.
+
+Translations (JSON-based Hindi/English)
+json
+{
+  "en": {
+    "nav_home": "Home",
+    "nav_about": "About",
+    "nav_services": "Jyotish Services",
+    "nav_karmkand": "Karmkand & Anushthan",
+    "nav_team": "Team",
+    "nav_contact": "Contact & Booking",
+    "book_now": "Book Now",
+    "hero_slide_1_t": "Guidance from the Stars",
+    "hero_slide_1_d": "Personalized Vedic astrology and sacred rituals.",
+    "hero_slide_2_t": "Remedies that Work",
+    "hero_slide_2_d": "Balance planets, invite prosperity and peace.",
+    "svc_kundali_t": "Kundali Making",
+    "svc_kundali_d": "Birth chart creation with Dasha, Gochar, and remedies.",
+    "svc_match_t": "Match Making",
+    "svc_match_d": "Guna Milan, Manglik analysis, and compatibility.",
+    "svc_grah_t": "Graha Dosh",
+    "svc_grah_d": "Identify doshas and recommend effective upayas.",
+    "svc_vyapar_t": "Business (Vyapar)",
+    "svc_vyapar_d": "Growth strategies, vastu tips, and mahurat.",
+    "svc_health_t": "Health",
+    "svc_health_d": "Find planetary causes and healing remedies.",
+    "svc_edu_t": "Education",
+    "svc_edu_d": "Study guidance, exam success, and foreign studies.",
+    "svc_career_t": "Career",
+    "svc_career_d": "Job change, promotions, and long-term planning.",
+    "svc_love_t": "Love Life",
+    "svc_love_d": "Resolve conflicts, improve bonding, and timing.",
+    "svc_married_t": "Married Life",
+    "svc_married_d": "Harmony, progeny, and relationship remedies.",
+    "svc_navgrah_t": "Navgrah Puja",
+    "svc_navgrah_d": "Shanti and balancing of nine planets with vidhi.",
+    "svc_kaalsarp_t": "Kaal Sarp Puja",
+    "svc_kaalsarp_d": "Mitigate Kaal Sarp Dosha with prescribed rituals.",
+    "svc_satya_t": "Satyanarayan Katha",
+    "svc_satya_d": "Prosperity and peace via sacred katha and puja.",
+    "svc_grih_t": "Grih Pravesh",
+    "svc_grih_d": "Auspicious housewarming with mahurat and havan.",
+    "svc_yajno_t": "Yajnopavit & Mundan",
+    "svc_yajno_d": "Samskaras with proper mantras and vidhi.",
+    "svc_dasmaha_t": "Das Mahavidya",
+    "svc_dasmaha_d": "Special sadhana and anushthan for siddhi."
+  },
+  "hi": {
+    "nav_home": "होम",
+    "nav_about": "परिचय",
+    "nav_services": "ज्योतिष सेवाएँ",
+    "nav_karmkand": "कर्मकाण्ड व अनुष्ठान",
+    "nav_team": "टीम",
+    "nav_contact": "संपर्क व बुकिंग",
+    "book_now": "बुक करें",
+    "hero_slide_1_t": "सितारों से मार्गदर्शन",
+    "hero_slide_1_d": "व्यक्तिगत वैदिक ज्योतिष व पवित्र अनुष्ठान।",
+    "hero_slide_2_t": "प्रभावी उपाय",
+    "hero_slide_2_d": "ग्रह संतुलन से समृद्धि व शांति।",
+    "svc_kundali_t": "कुंडली निर्माण",
+    "svc_kundali_d": "दशा, गोचर व उपाय सहित जन्मकुंडली।",
+    "svc_match_t": "विवाह मिलान",
+    "svc_match_d": "गुण मिलान, मांगलिक व अनुकूलता विश्लेषण।",
+    "svc_grah_t": "ग्रह दोष",
+    "svc_grah_d": "दोष पहचान व प्रभावी उपाय।",
+    "svc_vyapar_t": "व्यापार (व्यापार)",
+    "svc_vyapar_d": "वृद्धि रणनीति, वास्तु सुझाव व मुहूर्त।",
+    "svc_health_t": "स्वास्थ्य",
+    "svc_health_d": "ग्रह कारण व उपचारात्मक उपाय।",
+    "svc_edu_t": "शिक्षा",
+    "svc_edu_d": "अध्ययन मार्गदर्शन, परीक्षा सफलता, विदेश अध्ययन।",
+    "svc_career_t": "करियर",
+    "svc_career_d": "नौकरी परिवर्तन, पदोन्नति, दीर्घकाल योजना।",
+    "svc_love_t": "लव लाइफ़",
+    "svc_love_d": "विवाद समाधान, बंधन सुधार व सही समय।",
+    "svc_married_t": "वैवाहिक जीवन",
+    "svc_married_d": "सौहार्द, संतान व संबंध उपाय।",
+    "svc_navgrah_t": "नवग्रह पूजा",
+    "svc_navgrah_d": "नवग्रह शांति व संतुलन विधि सहित।",
+    "svc_kaalsarp_t": "काल सर्प पूजा",
+    "svc_kaalsarp_d": "काल सर्प दोष शमन हेतु विशिष्ट पूजन।",
+    "svc_satya_t": "सत्यनारायण कथा",
+    "svc_satya_d": "समृद्धि व शांति हेतु कथा व पूजा।",
+    "svc_grih_t": "गृह प्रवेश",
+    "svc_grih_d": "शुभ मुहूर्त व हवन सहित गृह प्रवेश।",
+    "svc_yajno_t": "यज्ञोपवित व मुंडन",
+    "svc_yajno_d": "संस्कार उचित मंत्र व विधि से।",
+    "svc_dasmaha_t": "दश महाविद्या",
+    "svc_dasmaha_d": "विशेष साधना व अनुष्ठान।"
+  }
+}
+Page Structures
+Home: Hero slider, intro to Vinay Shukla, featured services (3–6), testimonials, quick booking CTA.
+
+About: Bio, experience, philosophy, certifications, call-to-action.
+
+Jyotish Services: Grid list from jyotish_services; each links to its detail page.
+
+Karmkand & Anushthan: Grid list from karmkand_services; each links to its detail page.
+
+Service Detail: Title, 3–5 bullet benefits, process steps, what we need from client, duration, inclusions, FAQ, booking form.
+
+Team: Cards from config.team with expertise chips.
+
+Contact & Booking: Map area (optional), contact cards, general booking form.
+
+JS Integration Notes
+js
+// Global state
+const CFG = /* load site-config JSON */;
+const SVC = /* load services JSON */;
+const I18N = /* load translations JSON */;
+let lang = "hi"; // or "en", toggle via header switch
+
+// i18n helper
+const t = (key) => I18N[lang][key] || key;
+
+// Populate header/footer, contacts, sliders, team, and menus from CFG
+// Render service hubs from SVC.jyotish_services and SVC.karmkand_services
+// Generate detail pages by matching URL slug -> service object -> render with i18n keys
+
+// Booking submit
+function onSubmitBooking(payload) {
+  // payload: {name, mobile, whatsapp, email, serviceSlug, date, time, city, mode, notes}
+  const msg = `
+    Service: ${payload.serviceSlug}
+    Name: ${payload.name}
+    Phone: ${payload.mobile}
+    Date: ${payload.date} ${payload.time}
+    City: ${payload.city}
+    Mode: ${payload.mode}
+    Notes: ${payload.notes}
+  `.trim();
+
+  // 1) Send to WhatsApp (use click-to-chat scheme with CFG.contacts.whatsapp and encoded msg)
+  // 2) Send same details to CFG.contacts.email via your email handler
+  // 3) Show localized toast: t("book_success") / t("book_error")
+}
+SEO & Content
+Each page: unique title, meta description, H1 using translation keys.
+
+Include FAQ schema-ready sections on detail pages.
+
+Use clean semantic HTML, lazy-load images, compress assets.
